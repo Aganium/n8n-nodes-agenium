@@ -3,7 +3,7 @@ import {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
-	NodeConnectionType,
+	NodeConnectionTypes,
 } from 'n8n-workflow';
 
 import { ageniumApiRequest, resolveAgentUri, sendAgentMessage } from './GenericFunctions';
@@ -18,8 +18,8 @@ export class Agenium implements INodeType {
 		subtitle: '={{$parameter["operation"]}}',
 		description: 'Interact with AI agents via the agent:// protocol. Bridge agents to 400+ n8n nodes.',
 		defaults: { name: 'Agenium' },
-		inputs: [NodeConnectionType.Main],
-		outputs: [NodeConnectionType.Main],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
 				name: 'ageniumApi',

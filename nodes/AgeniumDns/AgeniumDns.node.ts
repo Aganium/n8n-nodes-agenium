@@ -3,7 +3,7 @@ import {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
-	NodeConnectionType,
+	NodeConnectionTypes,
 } from 'n8n-workflow';
 
 import { ageniumApiRequest } from '../Agenium/GenericFunctions';
@@ -18,8 +18,8 @@ export class AgeniumDns implements INodeType {
 		subtitle: '={{$parameter["operation"]}}',
 		description: 'Manage Agenium DNS records — register, update, and query agent domains',
 		defaults: { name: 'Agenium DNS' },
-		inputs: [NodeConnectionType.Main],
-		outputs: [NodeConnectionType.Main],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'ageniumApi', required: true }],
 		properties: [
 			{

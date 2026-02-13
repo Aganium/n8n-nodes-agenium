@@ -4,7 +4,7 @@ import {
 	INodeType,
 	INodeTypeDescription,
 	IWebhookResponseData,
-	NodeConnectionType,
+	NodeConnectionTypes,
 } from 'n8n-workflow';
 
 import { ageniumApiRequest, buildWebhookUrl } from './GenericFunctions';
@@ -20,7 +20,7 @@ export class AgeniumTrigger implements INodeType {
 		description: 'Triggers workflow when an agent sends a message via agent:// protocol. Connect to any of 400+ n8n nodes.',
 		defaults: { name: 'Agenium Trigger' },
 		inputs: [],
-		outputs: [NodeConnectionType.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
 				name: 'ageniumApi',

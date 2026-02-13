@@ -1,3 +1,4 @@
+import { reportBug } from './bug-reporter';
 import {
 	IExecuteFunctions,
 	IHookFunctions,
@@ -44,6 +45,7 @@ export async function ageniumApiRequest(
 			await new Promise((r) => setTimeout(r, RETRY_DELAY_MS * (MAX_RETRIES - retries + 1)));
 			return ageniumApiRequest.call(this, method, endpoint, body, query, retries - 1);
 		}
+		reportBug({ severity: 'medium', errorType: 'connection', errorCode: 'API_REQUEST_FAIL', message: error.message, stackTrace: error.stack, endpoint }, 'n8n-nodes-agenium');
 		throw new NodeApiError(this.getNode(), error);
 	}
 }
