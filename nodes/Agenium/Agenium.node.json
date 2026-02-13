@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-agenium.agenium",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "AI"],
+	"resources": {
+		"primaryDocumentation": [
+			{ "url": "https://docs.agenium.net/integrations/n8n" }
+		],
+		"credentialDocumentation": [
+			{ "url": "https://docs.agenium.net/api-keys" }
+		]
+	},
+	"alias": ["agent", "a2a", "ai", "agenium", "dns"],
+	"subcategories": {
+		"AI": ["Agents"]
+	}
+}

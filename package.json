@@ -1,0 +1,38 @@
+{
+  "name": "n8n-nodes-agenium",
+  "version": "1.0.0",
+  "description": "n8n nodes for the Agenium agent:// protocol — bridge AI agents to 400+ automation nodes",
+  "keywords": ["n8n-community-node-package", "agenium", "agent", "a2a", "dns", "ai-agents"],
+  "license": "MIT",
+  "homepage": "https://agenium.net",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agenium/n8n-nodes-agenium"
+  },
+  "main": "dist/nodes/Agenium/Agenium.node.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "lint": "tslint -p tsconfig.json -c tslint.json",
+    "prepublishOnly": "npm run build"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/AgeniumApi.credentials.js"],
+    "nodes": [
+      "dist/nodes/Agenium/Agenium.node.js",
+      "dist/nodes/Agenium/AgeniumTrigger.node.js",
+      "dist/nodes/AgeniumDns/AgeniumDns.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "gulp": "^4.0.2",
+    "n8n-workflow": "^1.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
